@@ -1,0 +1,13 @@
+export type Status='New'|'Confirmed'|'In Production'|'Ready'|'Dispatched'|'Completed'|'Cancelled';
+export type PaymentStatus='Paid'|'Partially Paid'|'Pending'|'Overdue';
+export type Priority='Low'|'Medium'|'High';
+export type TaskStatus='Pending'|'In Progress'|'Completed';
+export type Customer={id:string;name:string;contact:string;phone:string;email:string;address:string;totalOrders:number;totalValue:number;outstanding:number;lastInteraction:string};
+export type Product={id:string;name:string;sku:string;category:string;quantity:number;minQuantity:number;unit:string;purchasePrice:number;sellingPrice:number;supplier:string};
+export type Order={id:string;orderNo:string;customerId:string;customer:string;productId:string;product:string;quantity:number;price:number;total:number;orderDate:string;deliveryDate:string;status:Status};
+export type Payment={id:string;customerId:string;customer:string;orderNo:string;amount:number;paid:number;remaining:number;dueDate:string;status:PaymentStatus};
+export type Supplier={id:string;name:string;contact:string;phone:string;email:string;materials:string;outstanding:number;lastOrder:string};
+export type Task={id:string;title:string;customer:string;orderNo:string;dueDate:string;priority:Priority;status:TaskStatus};
+export type Document={id:string;name:string;category:string;size:string;uploaded:string;url?:string};
+export type Notification={id:string;title:string;body:string;kind:'Payment'|'Stock'|'Task'|'Order';read:boolean;created:string};
+export type Workspace={business:{name:string;city:string;industry:string};customers:Customer[];products:Product[];orders:Order[];payments:Payment[];suppliers:Supplier[];tasks:Task[];documents:Document[];notifications:Notification[]};
